@@ -1,0 +1,126 @@
+# FLIPBOX API STANDARD
+
+Last Update Time : 20 Februari 2017
+
+Seluruh deskripsi di bawah merupakan standar dari API yang dibuat oleh Flipbox dan telah melewati diskusi bersama.
+
+## KETENTUAN UMUM
+* Menggunakan versi dalam URLnya | contohnya `http://example.com/api/v1` 
+* URL dibuat dengan menggunakan `kebab-case` | contohnya `http://example.com/api/v1/sample-api-url`
+* Menggunakan singular form | contohnya `http://example.com/api/v1/table` atau `http://example.com/api/v1/city` 
+* Menggunakan id untuk mengakses child object | contohnya `http://example.com/api/v1/country/{id}/city`
+* Menggunakan pagination untuk mengakses kumpulan object | contohnya `http://example.com/api/v1/city?page=1`
+* URL publik harus dilindungi dengan menggunakan `X-APP-TOKEN` ( dikirimkan via Header )
+* API harus memiliki discovery URL 
+* Private Token harus dikirimkan melalui Header
+* Menggunakan raw parameter berisi JSON untuk non multipart request
+* Maksimal waktu response API adalah 250ms untuk data umum / detail dan 400ms untuk kumpulan data
+
+
+## READ Request
+* Menggunakan HTTP GET Method
+* Mengembalikan HTTP Status Code 200 untuk return value dengan data, dan HTTP Status Code 204 untuk return value tanpa data.
+
+Contoh kembalian data READ
+
+```
+{
+    "data": {},
+    "message": “get data xxx success”
+}
+```
+
+```
+{
+    "data": [],
+    "meta": {“
+        links”: {“
+            next”: url,
+            “prev”: url
+        },
+        "total_data": 100 "count": 2 "per_page": 10 "current_page": 10 "total_page": 999
+    },
+}
+```
+
+## CREATE Request 
+* Menggunakan HTTP PUT Method
+* Mengembalikan HTTP Status Code 201 apabila data berhasil dibuat
+
+## UPDATE Request
+* Menggunakan HTTP PUT / PATCH Method
+* Mengembalikan HTTP Status Code 200 apabila data berhasil diperbarui
+
+## DELETE Request
+* Menggunakan HTTP DELETE Method
+* Mengembalikan HTTP Status Code 200 apabila data berhasil dihapus
+
+Contoh kembalian data untuk CREATE UPDATE & DELETE
+
+```
+{
+    "message": "pesan yang bersesuaian dengan aksi"
+}
+```
+
+## RESPONSE UNTUK ERROR
+* Error Autentikasi
+
+Harus mengembalikan HTTP Status Code 401 dengan error data sbb
+
+```
+{
+    "code": error_code,
+    "message": "error message"
+}
+```
+
+* Error Validasi
+
+Harus mengembalikan HTTP Status Code 422 dengan error data sbb
+
+```
+{
+    "message": "error message",
+    "errors": [{
+        "attrib": tipe_atribut,
+        "msg": ["pesan error 1", "pesan error 2"]
+    }, {
+        "attrib": tipe_atribut,
+        "msg": ["pesan error 1", "pesan error 2"]
+    }]
+}
+```
+
+* Error URL Tidak Ditemukan
+
+Harus mengembalikan HTTP Status Code 404 dengan error data sbb 
+
+```
+{
+    "message": "pesan yang bersesuaian dengan error"
+}
+```
+
+* Error Server
+
+Harus mengembalikan HTTP Status Code 500 dengan error data sbb
+
+```
+{
+    "message": "error message",
+    "trace": stacktrace dari server
+}
+```
+
+# Untuk kondisi lain 
+
+apabila dijumpai kondisi yang tidak diprediksi, silahkan menggunakan data
+
+```
+{
+    "message": "pesan yang bersesuaian kondisi"
+}
+```
+
+dengan HTTP Status Code yang sesuai dengan situasi
