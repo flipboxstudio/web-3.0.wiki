@@ -16,6 +16,10 @@ Seluruh deskripsi di bawah merupakan standar dari API yang dibuat oleh Flipbox d
 * Menggunakan raw parameter berisi JSON untuk non multipart request
 * Maksimal waktu response API adalah 250ms untuk data umum / detail dan 400ms untuk kumpulan data
 
+## KETENTUAN PENGEMBALIAN DATA
+* Data yang dikembalikan harus menggunakan transformer untuk memastikan konsistensi struktur data
+* Nilai data yang dikembalikan harus sesuai dengan tipenya ( apabila tipenya DOUBLE jangan mengembalikan STRING, apabila tipenya OBJECT jangan mengembalikan ARRAY dll )
+* Hindari pengembalian null value apabila sangat tidak terpaksa
 
 ## READ Request
 * Menggunakan HTTP GET Method
