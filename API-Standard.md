@@ -5,19 +5,22 @@ Last Update Time : 20 Februari 2017
 Seluruh deskripsi di bawah merupakan standar dari API yang dibuat oleh Flipbox dan telah melewati diskusi bersama.
 
 ## KETENTUAN UMUM
-* Menggunakan versi dalam URLnya | contohnya `http://example.com/api/v1` 
-* URL dibuat dengan menggunakan `kebab-case` | contohnya `http://example.com/api/v1/sample-api-url`
-* Menggunakan singular form | contohnya `http://example.com/api/v1/table` atau `http://example.com/api/v1/city` 
-* Menggunakan id untuk mengakses child object | contohnya `http://example.com/api/v1/country/{id}/city`
-* Menggunakan pagination untuk mengakses kumpulan object | contohnya `http://example.com/api/v1/city?page=1`
+* Menggunakan versi dalam URLnya | contohnya `http://example.com/api/android/v1` 
+* URL dibuat dengan menggunakan `kebab-case` | contohnya `http://example.com/api/ios/v1/sample-api-url`
+* Menggunakan singular form | contohnya `http://example.com/api/android/v1/table` atau `http://example.com/api/ios/v1/city` 
+* Menggunakan id untuk mengakses child object | contohnya `http://example.com/api/android/v1/country/{id}/city`
+* Menggunakan pagination untuk mengakses kumpulan object | contohnya `http://example.com/api/ios/v1/city?page=1`
+* Memisahkan URL untuk setiap platform yang akan menggunakan API tsb | contohnya `http://example.com/api/android/v1/city?page=1`
 * URL publik harus dilindungi dengan menggunakan `X-APP-TOKEN` ( dikirimkan via Header )
-* API harus memiliki discovery URL 
+* API harus memiliki discovery URL
 * Private Token harus dikirimkan melalui Header
 * Menggunakan raw parameter berisi JSON untuk non multipart request
 * Maksimal waktu response API adalah 250ms untuk data umum / detail dan 400ms untuk kumpulan data
 
 ## KETENTUAN PENGEMBALIAN DATA
 * Data yang dikembalikan harus menggunakan transformer untuk memastikan konsistensi struktur data
+  * Sebaiknya 1 Transformer digunakan untuk 1 endpoint untuk menghindari perubahan struktur / key yang akan mengubah endpoint lain
+
 * Nilai data yang dikembalikan harus sesuai dengan tipenya ( apabila tipenya DOUBLE jangan mengembalikan STRING, apabila tipenya OBJECT jangan mengembalikan ARRAY dll )
 * Hindari pengembalian null value apabila sangat tidak terpaksa
 
