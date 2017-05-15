@@ -24,34 +24,45 @@ Seluruh deskripsi di bawah merupakan standar dari API yang dibuat oleh Flipbox d
 * Nilai data yang dikembalikan harus sesuai dengan tipenya ( apabila tipenya DOUBLE jangan mengembalikan STRING, apabila tipenya OBJECT jangan mengembalikan ARRAY dll )
 * Hindari pengembalian null value apabila sangat tidak terpaksa
 
+## List Request
+
+* Data **HARUS** di-paging, ukuran record-per-page dapat menyesuaikan dengan kondisi yang berjalan
+* `next` pointer link **HARUS** berupa string, jika current pointer adalah pointer terakhir dari daftar pointer, maka backend cukup mengembalikan string kosong: `""`.
+
+Contoh kembalian data dari List
+
+```json
+{
+    "data": [],
+    "meta": {
+        "links": {
+            "next": "/relative/url/to/resource",
+            "prev": "/relative/url/to/resource"
+        },
+        "total_data": 100,
+        "count": 2,
+        "per_page": 10,
+        "current_page": 10,
+        "total_page": 10
+    },
+}
+```
+
 ## READ Request
 * Menggunakan HTTP GET Method
 * Mengembalikan HTTP Status Code 200 untuk return value dengan data, dan HTTP Status Code 204 untuk return value tanpa data.
 
 Contoh kembalian data READ
 
-```
+```json
 {
     "data": {},
-    "message": “get data xxx success”
-}
-```
-
-```
-{
-    "data": [],
-    "meta": {“
-        links”: {“
-            next”: url,
-            “prev”: url
-        },
-        "total_data": 100 "count": 2 "per_page": 10 "current_page": 10 "total_page": 999
-    },
+    "message": "get data xxx success"
 }
 ```
 
 ## CREATE Request 
-* Menggunakan HTTP PUT Method
+* Menggunakan HTTP PUT / POST Method
 * Mengembalikan HTTP Status Code 201 apabila data berhasil dibuat
 
 ## UPDATE Request
@@ -64,7 +75,7 @@ Contoh kembalian data READ
 
 Contoh kembalian data untuk CREATE UPDATE & DELETE
 
-```
+```json
 {
     "message": "pesan yang bersesuaian dengan aksi"
 }
@@ -75,9 +86,9 @@ Contoh kembalian data untuk CREATE UPDATE & DELETE
 
 Harus mengembalikan HTTP Status Code 401 dengan error data sbb
 
-```
+```json
 {
-    "code": error_code,
+    "code": 401.5,
     "message": "error message"
 }
 ```
@@ -86,15 +97,15 @@ Harus mengembalikan HTTP Status Code 401 dengan error data sbb
 
 Harus mengembalikan HTTP Status Code 422 dengan error data sbb
 
-```
+```json
 {
     "message": "error message",
     "errors": [{
-        "attrib": tipe_atribut,
-        "msg": ["pesan error 1", "pesan error 2"]
+        "field": "foo",
+        "message": ["pesan error 1", "pesan error 2"]
     }, {
-        "attrib": tipe_atribut,
-        "msg": ["pesan error 1", "pesan error 2"]
+        "field": "bar",
+        "message": ["pesan error 1", "pesan error 2"]
     }]
 }
 ```
@@ -103,7 +114,7 @@ Harus mengembalikan HTTP Status Code 422 dengan error data sbb
 
 Harus mengembalikan HTTP Status Code 404 dengan error data sbb 
 
-```
+```json
 {
     "message": "pesan yang bersesuaian dengan error"
 }
@@ -113,18 +124,20 @@ Harus mengembalikan HTTP Status Code 404 dengan error data sbb
 
 Harus mengembalikan HTTP Status Code 500 dengan error data sbb
 
-```
+```json
 {
     "message": "error message",
-    "trace": stacktrace dari server
+    "trace": "string formatted stack trace"
 }
 ```
 
+> `trace` hanya ditampilkan pada saat aplikasi run di staging environment, pada saat aplikasi run di  production environment, `trace` **HARUS** disembunyikan.
+
 # Untuk kondisi lain 
 
-apabila dijumpai kondisi yang tidak diprediksi, silahkan menggunakan data
+Apabila dijumpai kondisi yang tidak diprediksi, silahkan menggunakan data
 
-```
+```json
 {
     "message": "pesan yang bersesuaian kondisi"
 }
